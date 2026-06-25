@@ -1,0 +1,137 @@
+.triangle-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 20px;
+    height: 100%;
+    overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+    .triangle-container {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+}
+
+.canvas-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+    min-height: 400px;
+}
+
+#triangle-canvas {
+    width: 100%;
+    height: 100%;
+    max-width: 600px;
+    max-height: 600px;
+    cursor: grab;
+}
+
+#triangle-canvas:active {
+    cursor: grabbing;
+}
+
+.node-tooltip {
+    position: absolute;
+    background: rgba(2, 2, 5, 0.95);
+    border: 1px solid var(--color-cyan);
+    border-radius: 4px;
+    padding: 10px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 100;
+    box-shadow: var(--glow-cyan);
+}
+
+.triangle-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.triangle-info-card {
+    padding: 15px;
+}
+
+.triangle-info-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.triangle-info-card p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+.info-points {
+    margin-top: 10px;
+    list-style-type: none;
+}
+
+.info-points li {
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+    position: relative;
+    padding-left: 15px;
+    color: var(--color-text-primary);
+}
+
+.info-points li::before {
+    content: "▲";
+    position: absolute;
+    left: 0;
+    color: var(--color-cyan);
+    font-size: 0.6rem;
+    top: 3px;
+}
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+}
+
+.control-title {
+    font-family: var(--font-mono);
+    color: var(--color-cyan);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.slider-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.slider-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-cyan);
+    background: rgba(255,255,255,0.1);
+    height: 4px;
+    border-radius: 2px;
+    outline: none;
+    border: none;
+}

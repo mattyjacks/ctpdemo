@@ -1,0 +1,133 @@
+.terminal-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    position: relative;
+}
+
+.terminal-screen {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(2, 2, 5, 0.95);
+    border-radius: 0 0 6px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scroll-behavior: smooth;
+}
+
+.terminal-header {
+    background: rgba(15, 15, 35, 0.9);
+    border-bottom: 1px solid var(--bg-panel-border);
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-cyan);
+}
+
+.window-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dot.red { background-color: var(--color-magenta); }
+.dot.yellow { background-color: #ffd166; }
+.dot.green { background-color: var(--color-success); }
+
+.terminal-output {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.terminal-line {
+    line-height: 1.4;
+    word-break: break-all;
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+}
+
+.terminal-line.input-echo {
+    color: var(--color-cyan);
+}
+
+.terminal-line.system {
+    color: var(--color-purple);
+}
+
+.terminal-line.success {
+    color: var(--color-success);
+}
+
+.terminal-line.error {
+    color: var(--color-magenta);
+    text-shadow: var(--glow-magenta);
+}
+
+.terminal-line.help-cmd {
+    color: var(--color-violet);
+}
+
+.terminal-line.ascii {
+    color: var(--color-cyan);
+    text-shadow: var(--glow-cyan);
+    font-size: 0.75rem;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.terminal-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+}
+
+.terminal-prompt {
+    color: var(--color-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-violet);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.terminal-input:focus {
+    box-shadow: none;
+}
+
+.blinking-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--color-cyan);
+    animation: blink-cursor 1s step-end infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink-cursor {
+    from, to { background-color: transparent }
+    50% { background-color: var(--color-cyan); }
+}

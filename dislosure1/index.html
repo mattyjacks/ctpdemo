@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTP-EOS: Conscious Technology Operating System of Ontological Disclosure</title>
+    <meta name="description" content="Official tracker and ontological visualization suite for CTP Energy Science (CTPSci) and the Conscious Third Paradigm.">
+    
+    <!-- CSS files powering the experience -->
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/terminal.css">
+    <link rel="stylesheet" href="css/triangle.css">
+    <link rel="stylesheet" href="css/biofeedback.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Cybernetic Header -->
+        <header class="cyber-header">
+            <div class="logo-section">
+                <div class="logo-icon"></div>
+                <div class="logo-title">
+                    <h1>CTP-EOS™</h1>
+                    <span>Ontological Operating System</span>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <button class="btn-cyber active" data-tab="console-pane">Console</button>
+                <button class="btn-cyber" data-tab="triangle-pane">Ontological Triangle</button>
+                <button class="btn-cyber" data-tab="biofeedback-pane">Biofeedback Stream</button>
+            </nav>
+            
+            <div>
+                <button class="btn-cyber" id="btn-toggle-audio" style="border-color: var(--color-magenta); color: var(--color-magenta);">🔇 SOUND: MUTED</button>
+            </div>
+        </header>
+
+        <!-- Cyber Content HUD -->
+        <main class="cyber-content">
+            
+            <!-- Left Sidebar Telemetry -->
+            <aside class="cyber-panel cyber-sidebar">
+                <div class="telemetry-card">
+                    <h3>SYSTEM METRICS</h3>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">OS Kernel</span>
+                        <span class="telemetry-value">CTuxP v3.5</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">C-Domain Wave</span>
+                        <span class="telemetry-value highlight">144.11 Hz</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">UAP Gravitic Flux</span>
+                        <span class="telemetry-value" id="telemetry-uap">1.440 Φs</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">Drift Delta</span>
+                        <span class="telemetry-value" id="telemetry-dim">0.000320 Δd</span>
+                    </div>
+                </div>
+
+                <div class="telemetry-card">
+                    <h3>ONTOLOGICAL STATE</h3>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">Core Alignment</span>
+                        <span class="telemetry-value" id="stat-alignment">--</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">Quantum Wave</span>
+                        <span class="telemetry-value" id="stat-frequency">--</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">Field Resonance</span>
+                        <span class="telemetry-value" id="stat-resonance">--</span>
+                    </div>
+                    <div class="telemetry-row">
+                        <span class="telemetry-label">Entrainment State</span>
+                        <span class="telemetry-value" id="stat-entrainment">--</span>
+                    </div>
+                </div>
+
+                <div class="telemetry-card" style="margin-top: auto;">
+                    <h3>DEDICATION</h3>
+                    <p style="font-size: 0.8rem; line-height: 1.4; color: var(--color-text-secondary);">
+                        Dedicated to the legacy of <strong style="color: var(--color-violet);">Drazen Premate</strong> (1956-2019), discoverer of the C-domain, and inspired by <strong style="color: var(--color-violet);">Nikola Tesla</strong>.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Main Display Panels -->
+            <section class="display-main">
+                
+                <!-- TAB 1: Console / Terminal Screen -->
+                <div class="tab-pane active" id="console-pane">
+                    <div class="pane-header">
+                        <h2>CE-OS Terminal Interface</h2>
+                        <p>Interact directly with the non-physical operating core system database.</p>
+                    </div>
+                    <div class="cyber-panel terminal-wrapper">
+                        <div class="terminal-header">
+                            <div class="window-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span>ctp-eos@c-domain: ~/database</span>
+                            <span style="opacity: 0.5;">SSH: SECURE</span>
+                        </div>
+                        <div class="terminal-screen" id="terminal-screen">
+                            <div class="terminal-output" id="terminal-output">
+                                <!-- JS outputs loaded here -->
+                            </div>
+                            <div class="terminal-input-container">
+                                <span class="terminal-prompt">ctp-eos@c-domain:~$</span>
+                                <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" autofocus placeholder="Type a command...">
+                                <span class="blinking-cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Ontological Triangle -->
+                <div class="tab-pane" id="triangle-pane">
+                    <div class="pane-header">
+                        <h2>Ontological Triangle Projection</h2>
+                        <p>Visualizing the three major domains of human discovery and consciousness integration. Drag to rotate model.</p>
+                    </div>
+                    <div class="cyber-panel triangle-container">
+                        <div class="canvas-panel">
+                            <canvas id="triangle-canvas"></canvas>
+                        </div>
+                        <div class="triangle-info-panel">
+                            <div class="cyber-panel triangle-info-card">
+                                <h3 class="glow-text-cyan">THE CTP APEX</h3>
+                                <p>
+                                    By placing Conscious Ontological Sciences at the apex, CTP bridges the centuries-old gap between physical empiricism and spiritual/non-physical experience.
+                                </p>
+                                <ul class="info-points">
+                                    <li>Matter is a derivative of conscious intent.</li>
+                                    <li>Unlocks direct control of planetary gravity.</li>
+                                    <li>Sovereign human evolutionary paradigm.</li>
+                                </ul>
+                            </div>
+                            <div class="cyber-panel control-panel">
+                                <span class="control-title">Warp Controls</span>
+                                <div class="slider-group">
+                                    <label><span>Resonance Tuning</span><span id="resonance-val">50%</span></label>
+                                    <input type="range" id="resonance-slider" min="0" max="1" step="0.05" value="0.5">
+                                </div>
+                                <div class="slider-group">
+                                    <label><span>Dimensional Distortion</span><span id="warp-val">20%</span></label>
+                                    <input type="range" id="warp-slider" min="0" max="1" step="0.05" value="0.2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Biofeedback telemetry -->
+                <div class="tab-pane" id="biofeedback-pane">
+                    <div class="pane-header">
+                        <h2>Conscious Biofeedback Telemetry</h2>
+                        <p>Aligning biological signature fields (C-body) with C-domain carrier streams.</p>
+                    </div>
+                    <div class="cyber-panel biofeedback-container">
+                        <div class="waves-panel">
+                            <div class="cyber-panel wave-display">
+                                <span class="wave-label">C-Domain Wave Stream</span>
+                                <canvas id="wave-canvas-1"></canvas>
+                            </div>
+                            <div class="cyber-panel wave-display">
+                                <span class="wave-label">Biological Signature Frequency</span>
+                                <canvas id="wave-canvas-2"></canvas>
+                            </div>
+                        </div>
+                        <div class="telemetry-dashboard">
+                            <div class="cyber-panel alignment-status-card">
+                                <div class="radial-loader"></div>
+                                <span class="alignment-status-text" id="status-align-text">COGNITIVE RESONANCE IDLE</span>
+                                <button class="btn-cyber" id="btn-scan-bio" style="width: 100%; margin-top: 10px;">SCAN C-BODY</button>
+                            </div>
+                            <div class="align-grid">
+                                <div class="cyber-panel metric-box">
+                                    <div class="metric-title">Harmonics</div>
+                                    <div class="metric-number glow-text-cyan">144.11</div>
+                                </div>
+                                <div class="cyber-panel metric-box">
+                                    <div class="metric-title">Coherence</div>
+                                    <div class="metric-number glow-text-purple">99.8%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Status Footer -->
+        <footer class="cyber-footer">
+            <span>CTP ENERGY FOUNDATION &copy; 2026. ALL RIGHTS RESERVED.</span>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>C-DOMAIN SYSTEM ONLINE</span>
+            </div>
+        </footer>
+        
+    </div>
+
+    <!-- JS files powering the experience -->
+    <script src="js/synth.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/triangle.js"></script>
+    <script src="js/biofeedback.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
