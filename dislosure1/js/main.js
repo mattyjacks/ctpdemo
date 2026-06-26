@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const triangle = new window.CTPTriangle();
     const biofeedback = new window.CTPBiofeedback();
+    const teams = new window.CTPTeamsDashboard();
 
     // Tab Navigation Routing
     const navButtons = document.querySelectorAll('.nav-links button');
@@ -36,6 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => triangle.resize(), 100);
             } else if (targetTab === 'biofeedback-pane') {
                 setTimeout(() => biofeedback.resize(), 100);
+            } else if (targetTab === 'teams-pane') {
+                setTimeout(() => teams.resize(), 100);
             }
         });
     });

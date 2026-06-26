@@ -1,0 +1,149 @@
+.teams-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    height: 100%;
+    overflow: hidden;
+}
+
+@media (max-width: 1000px) {
+    .teams-container {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+}
+
+/* Projects List & Simulator Controls */
+.projects-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+.project-item-card {
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.project-item-card:hover {
+    border-color: var(--color-cyan);
+    background: rgba(0, 245, 255, 0.05);
+}
+
+.project-item-card.active {
+    border-color: var(--color-purple);
+    background: rgba(157, 78, 221, 0.1);
+    box-shadow: var(--glow-purple);
+}
+
+.project-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.project-phase-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.1);
+}
+
+.project-phase-badge.phase-1 { color: #FF4500; border: 1px solid #FF4500; } /* Fire */
+.project-phase-badge.phase-2 { color: #00F5FF; border: 1px solid #00F5FF; } /* Water */
+.project-phase-badge.phase-3 { color: #FFD166; border: 1px solid #FFD166; } /* Air */
+.project-phase-badge.phase-4 { color: #00FF87; border: 1px solid #00FF87; } /* Earth */
+.project-phase-badge.phase-5 { color: #9D4EDD; border: 1px solid #9D4EDD; } /* Void */
+
+/* Central Telemetry Grid */
+.teams-main-grid {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 100%;
+}
+
+@media (max-width: 900px) {
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chart-canvas-wrapper {
+    flex: 1;
+    position: relative;
+    min-height: 250px;
+}
+
+.chart-canvas-wrapper canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.recommendations-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    max-height: 160px;
+    padding: 10px;
+}
+
+.recommendation-alert {
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    border-left: 4px solid;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.recommendation-alert.warning {
+    background: rgba(255, 0, 127, 0.08);
+    border-left-color: var(--color-magenta);
+    border-color: rgba(255, 0, 127, 0.2);
+}
+
+.recommendation-alert.info {
+    background: rgba(0, 245, 255, 0.08);
+    border-left-color: var(--color-cyan);
+    border-color: rgba(0, 245, 255, 0.2);
+}
+
+/* Prisma Schema Modal or Viewer Accordion */
+.schema-viewer {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 15px;
+    overflow-y: auto;
+    background: #020205;
+    border-radius: 4px;
+}
+
+.prisma-keyword { color: #FF007F; }
+.prisma-type { color: #00F5FF; }
+.prisma-relation { color: #9D4EDD; }
+.prisma-comment { color: #64748B; font-style: italic; }

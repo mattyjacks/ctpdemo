@@ -15,6 +15,7 @@ const COMMAND_RESPONSES = {
   [tesla]      - Nikola Tesla's prophecy of non-physical sciences
   [propulsion] - The mechanics of CTP Gravitic Propulsion
   [c-domain]   - What is the C-domain and the Conscious Body?
+  [pm]         - Launch the Ontological Element Project Manager
   [boot]       - Run the Ontological Initialization Sequence
   [clear]      - Clear the console terminal screen
   [help]       - Display this command console help menu`,
@@ -120,6 +121,16 @@ class CTPTerminal {
         
         if (cleanCmd === 'clear') {
             this.clear();
+            return;
+        }
+
+        if (cleanCmd === 'pm') {
+            this.print("Establishing interdimensional gateway link...", "success");
+            this.print("Redirecting to Ontological Element Project Manager...", "success");
+            if (window.ctpAudio) window.ctpAudio.playConfirm();
+            setTimeout(() => {
+                window.location.href = 'pm/index.html';
+            }, 800);
             return;
         }
         

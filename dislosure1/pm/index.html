@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTP-EOS PM: Five-Element Project Management System</title>
+    <meta name="description" content="Futuristic project management based on the alignment of the 5 elements: Fire, Water, Air, Earth, and Void.">
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background: #020205;
+        }
+        
+        .pm-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 100px); /* header + footer offset */
+            padding: 20px;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .pm-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--bg-panel-border);
+            padding-bottom: 15px;
+        }
+
+        .project-selector {
+            background: rgba(8, 8, 24, 0.8);
+            border: 1px solid var(--color-cyan);
+            color: var(--color-cyan);
+            font-family: var(--font-mono);
+            padding: 8px 15px;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .project-selector option {
+            background: #080818;
+            color: var(--color-cyan);
+        }
+
+        /* 5 Elements Grid */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            flex: 1;
+        }
+
+        .element-panel {
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 10, 25, 0.6);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Element Themes */
+        .element-fire { border-color: rgba(255, 0, 127, 0.3); }
+        .element-fire:hover { border-color: var(--color-magenta); box-shadow: var(--glow-magenta); }
+        .element-fire .element-header { background: rgba(255, 0, 127, 0.1); color: var(--color-magenta); border-bottom: 1px solid rgba(255, 0, 127, 0.2); }
+        
+        .element-water { border-color: rgba(0, 245, 255, 0.3); }
+        .element-water:hover { border-color: var(--color-cyan); box-shadow: var(--glow-cyan); }
+        .element-water .element-header { background: rgba(0, 245, 255, 0.1); color: var(--color-cyan); border-bottom: 1px solid rgba(0, 245, 255, 0.2); }
+
+        .element-air { border-color: rgba(224, 170, 255, 0.3); }
+        .element-air:hover { border-color: var(--color-violet); box-shadow: 0 0 10px rgba(224, 170, 255, 0.3); }
+        .element-air .element-header { background: rgba(224, 170, 255, 0.1); color: var(--color-violet); border-bottom: 1px solid rgba(224, 170, 255, 0.2); }
+
+        .element-earth { border-color: rgba(0, 255, 135, 0.3); }
+        .element-earth:hover { border-color: var(--color-success); box-shadow: 0 0 10px rgba(0, 255, 87, 0.3); }
+        .element-earth .element-header { background: rgba(0, 255, 135, 0.1); color: var(--color-success); border-bottom: 1px solid rgba(0, 255, 135, 0.2); }
+
+        .element-void { border-color: rgba(157, 78, 221, 0.3); }
+        .element-void:hover { border-color: var(--color-purple); box-shadow: var(--glow-purple); }
+        .element-void .element-header { background: rgba(157, 78, 221, 0.1); color: var(--color-purple); border-bottom: 1px solid rgba(157, 78, 221, 0.2); }
+
+        .element-header {
+            padding: 12px 15px;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top-left-radius: 7px;
+            border-top-right-radius: 7px;
+        }
+
+        .element-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        .element-content {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            max-height: 450px;
+        }
+
+        /* Scrollbars inside panels */
+        .element-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .element-content::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+        }
+
+        /* Fire Style: Ideation Board */
+        .fire-card {
+            background: rgba(255, 0, 127, 0.05);
+            border: 1px dashed rgba(255, 0, 127, 0.3);
+            border-radius: 4px;
+            padding: 10px;
+            position: relative;
+            animation: pulse-fire 3s infinite alternate;
+        }
+        @keyframes pulse-fire {
+            0% { border-color: rgba(255, 0, 127, 0.2); }
+            100% { border-color: rgba(255, 0, 127, 0.6); }
+        }
+        .fire-card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+            margin-top: 5px;
+        }
+
+        /* Water Style: Docs Writer */
+        .doc-textarea {
+            width: 100%;
+            height: 120px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 4px;
+            padding: 10px;
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            resize: none;
+            outline: none;
+            font-size: 0.85rem;
+        }
+        .doc-textarea:focus {
+            border-color: var(--color-cyan);
+            box-shadow: 0 0 5px rgba(0, 245, 255, 0.2);
+        }
+
+        /* Air Style: Communication Chat */
+        .chat-box {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(224, 170, 255, 0.15);
+            border-radius: 4px;
+            height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .chat-message {
+            font-size: 0.8rem;
+            line-height: 1.3;
+        }
+        .chat-sender {
+            font-family: var(--font-mono);
+            font-weight: bold;
+        }
+        .chat-sender.FIRE { color: var(--color-magenta); }
+        .chat-sender.WATER { color: var(--color-cyan); }
+        .chat-sender.AIR { color: var(--color-violet); }
+        .chat-sender.EARTH { color: var(--color-success); }
+        .chat-sender.VOID { color: var(--color-purple); }
+
+        .chat-input-container {
+            display: flex;
+            gap: 8px;
+        }
+        .chat-input {
+            flex: 1;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(224, 170, 255, 0.3);
+            border-radius: 4px;
+            padding: 6px 10px;
+            color: var(--color-text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        /* Earth Style: Kanban Tasks */
+        .kanban-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .kanban-sub-title {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            border-left: 2px solid var(--color-success);
+            padding-left: 5px;
+        }
+        .task-card {
+            background: rgba(2, 2, 5, 0.8);
+            border: 1px solid rgba(0, 255, 135, 0.2);
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .task-btn-group {
+            display: flex;
+            gap: 5px;
+        }
+        .task-action-btn {
+            background: transparent;
+            border: 1px solid rgba(0, 255, 135, 0.5);
+            color: var(--color-success);
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        .task-action-btn:hover {
+            background: rgba(0, 255, 135, 0.15);
+        }
+
+        /* Void Style: Analytics Radar & Coherence */
+        .void-meter {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .coherence-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            letter-spacing: -1px;
+        }
+        
+        .radar-svg {
+            width: 160px;
+            height: 160px;
+            filter: drop-shadow(0 0 5px rgba(157, 78, 221, 0.3));
+        }
+
+        .btn-cyber-sm {
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Cybernetic Header -->
+        <header class="cyber-header">
+            <div class="logo-section">
+                <div class="logo-icon" onclick="location.href='../index.html'" style="cursor: pointer;"></div>
+                <div class="logo-title">
+                    <h1 onclick="location.href='../index.html'" style="cursor: pointer;">CTP-EOS™</h1>
+                    <span>Ontological Project Manager</span>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <button class="btn-cyber active">Element Coordinator</button>
+                <button class="btn-cyber" onclick="location.href='../index.html'">Back To HUD</button>
+            </nav>
+            
+            <div>
+                <span class="glow-text-cyan" style="font-family: var(--font-mono); font-size: 0.85rem;">STABLE COHERENCE</span>
+            </div>
+        </header>
+
+        <!-- Main Display Panel -->
+        <main class="pm-container">
+            <div class="pm-header-row">
+                <div>
+                    <h2 class="glow-text-cyan" style="font-size: 1.4rem;">ELEMENT BALANCE MONITOR</h2>
+                    <p style="font-size: 0.85rem; color: var(--color-text-secondary); margin-top: 3px;">
+                        Harmonizing project components under Fire, Water, Air, Earth, and Void.
+                    </p>
+                </div>
+                <div>
+                    <label style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-secondary); margin-right: 10px;">PROJECT:</label>
+                    <select id="project-dropdown" class="project-selector">
+                        <!-- Loaded dynamically -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- API Gateway Config Panel -->
+            <div class="cyber-panel" style="padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: space-between; border-color: rgba(0, 245, 255, 0.2); margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--color-cyan);">[API GATEWAY]:</span>
+                    <span id="gateway-status" style="font-size: 0.75rem; color: var(--color-text-secondary); font-family: var(--font-mono);">COHERENCE STANDBY (OFFLINE)</span>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex: 1; justify-content: flex-end; max-width: 650px;">
+                    <input type="password" id="api-key-input" class="chat-input" placeholder="OpenAI API Key (sk-...)" style="max-width: 250px; font-size: 0.75rem; border-color: rgba(0,245,255,0.25);">
+                    <input type="text" id="api-model-input" class="chat-input" placeholder="Model (default: chatgpt-5.4-nano)" style="max-width: 200px; font-size: 0.75rem; border-color: rgba(0,245,255,0.25);">
+                    <button class="btn-cyber btn-cyber-sm" id="btn-save-gateway" style="border-color: var(--color-cyan); color: var(--color-cyan);">SYNC GATEWAY</button>
+                </div>
+            </div>
+
+            <!-- 5 Elements Grid -->
+            <div class="elements-grid">
+                
+                <!-- FIRE: IDEATION & SPRINT INITIATION -->
+                <div class="element-panel element-fire">
+                    <div class="element-header">
+                        <span>🔥 FIRE (IDEATION)</span>
+                        <span class="element-badge" id="badge-fire">0 Items</span>
+                    </div>
+                    <div class="element-content">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <input type="text" id="fire-input" class="chat-input" placeholder="New creative spark or idea..." style="border-color: rgba(255, 0, 127, 0.4);">
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn-cyber btn-cyber-sm" id="btn-fire-add" style="flex: 1; border-color: var(--color-magenta); color: var(--color-magenta);">SPARK</button>
+                                <button class="btn-cyber btn-cyber-sm" id="btn-fire-ai" style="flex: 1; border-color: var(--color-purple); color: var(--color-purple);">AI DECONSTRUCT</button>
+                            </div>
+                        </div>
+                        <div id="fire-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 5px;">
+                            <!-- Spark Cards -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WATER: SPECS & DOCUMENTATION -->
+                <div class="element-panel element-water">
+                    <div class="element-header">
+                        <span>💧 WATER (SPECS / FLOW)</span>
+                        <span class="element-badge" id="badge-water">Saved</span>
+                    </div>
+                    <div class="element-content">
+                        <p style="font-size: 0.8rem; color: var(--color-text-secondary);">
+                            Document architecture patterns, system interfaces, and flow state notes.
+                        </p>
+                        <textarea id="water-docs" class="doc-textarea" placeholder="Describe the design blueprints..."></textarea>
+                        <button class="btn-cyber btn-cyber-sm" id="btn-water-save" style="width: 100%;">SAVE SPECIFICATIONS</button>
+                        <button class="btn-cyber btn-cyber-sm" id="btn-water-ai" style="width: 100%; border-color: var(--color-cyan); color: var(--color-cyan); margin-top: 5px;">AI AUTO-DRAFT BLUEPRINTS</button>
+                        <div id="water-saved-notice" style="font-size: 0.75rem; text-align: center; color: var(--color-success); display: none;">
+                            ✓ Specifications committed to C-Domain memory.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AIR: ACTIVITY & COLLABORATION CHAT -->
+                <div class="element-panel element-air">
+                    <div class="element-header">
+                        <span>💨 AIR (COMMUNICATION)</span>
+                        <span class="element-badge" id="badge-air">Live Feed</span>
+                    </div>
+                    <div class="element-content">
+                        <div class="chat-box" id="air-chat-box">
+                            <!-- Populated with messages -->
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" id="air-input" class="chat-input" placeholder="Broadcast to Void channels...">
+                            <button class="btn-cyber btn-cyber-sm" id="btn-air-send" style="border-color: var(--color-violet); color: var(--color-violet);">SYNC</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EARTH: DELIVERABLES & KANBAN STATE -->
+                <div class="element-panel element-earth">
+                    <div class="element-header">
+                        <span>🧱 EARTH (DELIVERABLES)</span>
+                        <span class="element-badge" id="badge-earth">0 Active</span>
+                    </div>
+                    <div class="element-content">
+                        <!-- Kanban Column: Active Tasks -->
+                        <div class="kanban-section">
+                            <span class="kanban-sub-title">To Do / Action Items</span>
+                            <div id="earth-todo-list" style="display: flex; flex-direction: column; gap: 8px;">
+                                <!-- Todo cards -->
+                            </div>
+                        </div>
+
+                        <div class="kanban-section" style="margin-top: 10px;">
+                            <span class="kanban-sub-title">In Build Phase</span>
+                            <div id="earth-progress-list" style="display: flex; flex-direction: column; gap: 8px;">
+                                <!-- In Progress cards -->
+                            </div>
+                        </div>
+
+                        <div class="kanban-section" style="margin-top: 10px;">
+                            <span class="kanban-sub-title">Completed Integrations</span>
+                            <div id="earth-done-list" style="display: flex; flex-direction: column; gap: 8px;">
+                                <!-- Done cards -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VOID: METRICS, RADAR & METAMORPHOSIS -->
+                <div class="element-panel element-void">
+                    <div class="element-header">
+                        <span>🌀 VOID (ANALYTICS)</span>
+                        <span class="element-badge">CTP Coherence</span>
+                    </div>
+                    <div class="element-content" style="align-items: center; justify-content: space-between; gap: 15px;">
+                        <div class="void-meter">
+                            <span style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-text-secondary); text-transform: uppercase;">Resonant Integration Vector</span>
+                            <span class="coherence-number glow-text-purple" id="coherence-score">99.8%</span>
+                        </div>
+                        
+                        <!-- Dynamic SVG Radar Chart -->
+                        <svg class="radar-svg" viewBox="0 0 100 100">
+                            <!-- Background Pentagon Grid -->
+                            <polygon points="50,10 88,38 73,83 27,83 12,38" fill="none" stroke="rgba(157, 78, 221, 0.2)" stroke-width="1" />
+                            <polygon points="50,25 78,45 67,73 33,73 22,45" fill="none" stroke="rgba(157, 78, 221, 0.15)" stroke-width="1" />
+                            <polygon points="50,40 68,53 62,63 38,63 32,53" fill="none" stroke="rgba(157, 78, 221, 0.1)" stroke-width="1" />
+                            
+                            <!-- Five Axes lines -->
+                            <line x1="50" y1="50" x2="50" y2="10" stroke="rgba(255,255,255,0.15)" stroke-width="0.75" /> <!-- Fire -->
+                            <line x1="50" y1="50" x2="88" y2="38" stroke="rgba(255,255,255,0.15)" stroke-width="0.75" /> <!-- Water -->
+                            <line x1="50" y1="50" x2="73" y2="83" stroke="rgba(255,255,255,0.15)" stroke-width="0.75" /> <!-- Air -->
+                            <line x1="50" y1="50" x2="27" y2="83" stroke="rgba(255,255,255,0.15)" stroke-width="0.75" /> <!-- Earth -->
+                            <line x1="50" y1="50" x2="12" y2="38" stroke="rgba(255,255,255,0.15)" stroke-width="0.75" /> <!-- Void -->
+
+                            <!-- Labels -->
+                            <text x="50" y="8" font-size="3" fill="#FF007F" font-family="Share Tech Mono" text-anchor="middle">FIRE</text>
+                            <text x="91" y="39" font-size="3" fill="#00F5FF" font-family="Share Tech Mono" text-anchor="start">WATER</text>
+                            <text x="76" y="86" font-size="3" fill="#E0AAFF" font-family="Share Tech Mono" text-anchor="start">AIR</text>
+                            <text x="24" y="86" font-size="3" fill="#00FF87" font-family="Share Tech Mono" text-anchor="end">EARTH</text>
+                            <text x="9" y="39" font-size="3" fill="#9D4EDD" font-family="Share Tech Mono" text-anchor="end">VOID</text>
+                            
+                            <!-- Dynamic Polygon for Element Strengths -->
+                            <polygon id="radar-value-poly" points="50,50 50,50 50,50 50,50 50,50" fill="rgba(157, 78, 221, 0.3)" stroke="var(--color-purple)" stroke-width="1.5" />
+                        </svg>
+
+                        <button class="btn-cyber btn-cyber-sm" id="btn-quantum-upgrade" style="width: 100%; border-color: var(--color-purple); color: var(--color-purple);">PERFORM QUANTUM RETROSPECTIVE</button>
+                        <div id="void-retro-output" class="cyber-panel" style="width: 100%; max-height: 120px; overflow-y: auto; padding: 10px; font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-violet); border-color: rgba(157, 78, 221, 0.3); margin-top: 10px; white-space: pre-wrap;">Quantum Retrospectives will manifest here...</div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Status Footer -->
+        <footer class="cyber-footer">
+            <span>CTP ENERGY FOUNDATION &copy; 2026. ALL RIGHTS RESERVED.</span>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>C-DOMAIN SYSTEM ONLINE</span>
+            </div>
+        </footer>
+        
+    </div>
+
+    <script>
+        // Seed database state mapping elements to activities
+        const DEFAULT_PROJECTS = [
+            {
+                id: "proj-1",
+                name: "ARcliner Gravitic Propulsor",
+                description: "Developing primary field translators for gravitic resonance flight systems.",
+                sparks: [
+                    { id: 1, text: "Add zinc-alloy shell resonance test", time: "Just now" },
+                    { id: 2, text: "Explore C-body quantum locking values", time: "2 hrs ago" }
+                ],
+                specs: "System utilizes gravity amplification waves at 144.11 Hz to decouple material inertial matrices. Critical frequency locking values are defined inside biofeedback telemetry telemetry models.",
+                chat: [
+                    { sender: "Sam Squirrel", archetype: "AIR", text: "Checked the gravitic delta drift. Looking good." },
+                    { sender: "Jane Owl", archetype: "WATER", text: "Added the baseline blueprints in the specs." }
+                ],
+                tasks: [
+                    { id: 101, text: "Define C-Domain Frequency Waveforms", status: "done" },
+                    { id: 102, text: "Draft Blueprint Schematics", status: "progress" },
+                    { id: 103, text: "Synthesize Anomaly Physics Model", status: "todo" }
+                ]
+            },
+            {
+                id: "proj-2",
+                name: "Debian USB CTP-OS Bootable Kernel",
+                description: "Hardening Debian kernel distribution with live Calamares installer.",
+                sparks: [
+                    { id: 3, text: "Introduce Live-Boot security layer", time: "1 day ago" }
+                ],
+                specs: "Standard GRUB bootloader parameters adapted to boot directly into CTP-EOS hypervisor terminal interfaces.",
+                chat: [
+                    { sender: "Dev Turtle", archetype: "EARTH", text: "Calamares setup completed for virtual drives." }
+                ],
+                tasks: [
+                    { id: 201, text: "Debian Live-Build environment setup", status: "done" },
+                    { id: 202, text: "Configure CTuxP Window Manager themes", status: "done" },
+                    { id: 203, text: "Package physical zinc-alloy USB drives", status: "todo" }
+                ]
+            }
+        ];
+
+        class CTPProjectManager {
+            constructor() {
+                this.projects = JSON.parse(localStorage.getItem('ctp_pm_projects')) || DEFAULT_PROJECTS;
+                this.currentProjectId = this.projects[0].id;
+                
+                this.initElements();
+                this.bindEvents();
+                this.render();
+            }
+
+            getCurrentProject() {
+                return this.projects.find(p => p.id === this.currentProjectId) || this.projects[0];
+            }
+
+            initElements() {
+                this.dropdown = document.getElementById('project-dropdown');
+                this.fireInput = document.getElementById('fire-input');
+                this.fireAdd = document.getElementById('btn-fire-add');
+                this.fireList = document.getElementById('fire-list');
+                
+                this.waterDocs = document.getElementById('water-docs');
+                this.waterSave = document.getElementById('btn-water-save');
+                this.waterNotice = document.getElementById('water-saved-notice');
+                
+                this.airInput = document.getElementById('air-input');
+                this.airSend = document.getElementById('btn-air-send');
+                this.airChatBox = document.getElementById('air-chat-box');
+                
+                this.todoList = document.getElementById('earth-todo-list');
+                this.progressList = document.getElementById('earth-progress-list');
+                this.doneList = document.getElementById('earth-done-list');
+                
+                this.coherenceText = document.getElementById('coherence-score');
+                this.radarPoly = document.getElementById('radar-value-poly');
+                
+                this.upgradeBtn = document.getElementById('btn-quantum-upgrade');
+
+                // AI elements
+                this.apiKeyInput = document.getElementById('api-key-input');
+                this.apiModelInput = document.getElementById('api-model-input');
+                this.saveGatewayBtn = document.getElementById('btn-save-gateway');
+                this.gatewayStatus = document.getElementById('gateway-status');
+
+                // Additional elements for Element AI features
+                this.fireAiBtn = document.getElementById('btn-fire-ai');
+                this.waterAiBtn = document.getElementById('btn-water-ai');
+                this.retroOutput = document.getElementById('void-retro-output');
+
+                // Load API state
+                this.apiKeyInput.value = localStorage.getItem('openai_api_key') || '';
+                this.apiModelInput.value = localStorage.getItem('openai_api_model') || 'chatgpt-5.4-nano';
+                this.updateGatewayStatus();
+
+                // Load projects to dropdown
+                this.dropdown.innerHTML = this.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                this.dropdown.value = this.currentProjectId;
+            }
+
+            bindEvents() {
+                this.dropdown.addEventListener('change', (e) => {
+                    this.currentProjectId = e.target.value;
+                    this.render();
+                });
+
+                this.fireAdd.addEventListener('click', () => this.addSpark());
+                this.fireInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.addSpark(); });
+
+                this.waterSave.addEventListener('click', () => {
+                    const p = this.getCurrentProject();
+                    p.specs = this.waterDocs.value;
+                    this.saveState();
+                    this.waterNotice.style.display = 'block';
+                    setTimeout(() => { this.waterNotice.style.display = 'none'; }, 3000);
+                    this.updateVoidCoherence();
+                });
+
+                this.airSend.addEventListener('click', () => this.sendChatMessage());
+                this.airInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.sendChatMessage(); });
+
+                this.upgradeBtn.addEventListener('click', () => this.performQuantumRetrospectiveWithAI());
+
+                this.saveGatewayBtn.addEventListener('click', () => {
+                    localStorage.setItem('openai_api_key', this.apiKeyInput.value.trim());
+                    localStorage.setItem('openai_api_model', this.apiModelInput.value.trim() || 'chatgpt-5.4-nano');
+                    this.updateGatewayStatus();
+                    alert("Ontological Gateway credentials synchronized with local browser memory.");
+                });
+
+                this.fireAiBtn.addEventListener('click', () => this.deconstructSparkWithAI());
+                this.waterAiBtn.addEventListener('click', () => this.autoDraftBlueprintsWithAI());
+             }
+
+             async deconstructSparkWithAI() {
+                 const text = this.fireInput.value.trim();
+                 if (!text) {
+                     alert("Please input a creative spark to deconstruct!");
+                     return;
+                 }
+                 const apiKey = localStorage.getItem('openai_api_key');
+                 if (!apiKey) {
+                     alert("Please input and sync an OpenAI API Key to use AI capabilities!");
+                     return;
+                 }
+                 const model = localStorage.getItem('openai_api_model') || 'chatgpt-5.4-nano';
+                 
+                 this.gatewayStatus.innerText = "DECONSTRUCTING SPARK VIA AI...";
+                 this.gatewayStatus.style.color = "var(--color-purple)";
+                 
+                 try {
+                     const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json',
+                             'Authorization': `Bearer ${apiKey}`
+                         },
+                         body: JSON.stringify({
+                             model: model,
+                             messages: [
+                                 {
+                                     role: 'system',
+                                     content: `You are the Fire element (Ideation Engine) of CTP-EOS. 
+ Take the user's creative spark or idea, and deconstruct it into:
+ 1. 2 actionable, high-tech task items for the Earth (Deliverables) tracker.
+ 2. A short paragraph of design specifications to add to the Water (Specifications) tab.
+ 
+ Return your response EXACTLY as a JSON object:
+ {
+   "tasks": ["Task 1 content", "Task 2 content"],
+   "specs": "Text for design specifications..."
+ }`
+                                 },
+                                 { role: 'user', content: text }
+                             ],
+                             temperature: 0.8
+                         })
+                     });
+                     
+                     const data = await response.json();
+                     const resultText = data.choices[0].message.content;
+                     const parsed = JSON.parse(resultText.trim());
+                     
+                     const p = this.getCurrentProject();
+                     p.sparks.unshift({
+                         id: Date.now(),
+                         text: `${text} (AI Deconstructed)`,
+                         time: "Just now"
+                     });
+                     
+                     if (parsed.tasks && Array.isArray(parsed.tasks)) {
+                         parsed.tasks.forEach((t, i) => {
+                             p.tasks.push({
+                                 id: Date.now() + i + 1,
+                                 text: t,
+                                 status: 'todo'
+                             });
+                         });
+                     }
+                     
+                     if (parsed.specs) {
+                         p.specs = (p.specs || '') + "\n\n=== AI Spark Deconstruction ===\n" + parsed.specs;
+                     }
+                     
+                     this.fireInput.value = '';
+                     this.saveState();
+                     this.render();
+                 } catch (err) {
+                     console.error("AI Deconstruct failed:", err);
+                     alert("AI gateway error: " + err.message);
+                 } finally {
+                     this.updateGatewayStatus();
+                 }
+             }
+ 
+             async autoDraftBlueprintsWithAI() {
+                 const p = this.getCurrentProject();
+                 const apiKey = localStorage.getItem('openai_api_key');
+                 if (!apiKey) {
+                     alert("Please input and sync an OpenAI API Key to use AI capabilities!");
+                     return;
+                 }
+                 const model = localStorage.getItem('openai_api_model') || 'chatgpt-5.4-nano';
+                 
+                 this.gatewayStatus.innerText = "DRAFTING COMPREHENSIVE BLUEPRINTS...";
+                 this.gatewayStatus.style.color = "var(--color-purple)";
+                 
+                 try {
+                     const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json',
+                             'Authorization': `Bearer ${apiKey}`
+                         },
+                         body: JSON.stringify({
+                             model: model,
+                             messages: [
+                                 {
+                                     role: 'system',
+                                     content: `You are the Water element (Flow & Specs architect) of CTP-EOS.
+ Generate a structured, extremely high-tech, futuristic technical blueprint specification document based on:
+ Project Name: ${p.name}
+ Project Description: ${p.description}
+ Active Sparks/Ideas: ${JSON.stringify(p.sparks)}
+ Current Spec notes: ${p.specs}
+ 
+ Write in professional, CTP-EOS ontological jargon. Include sections for:
+ 1. Core Resonance Architecture
+ 2. Inertial Matrix Decoupled Specs
+ 3. Operational Sync Protocols
+ 
+ Keep the document concise but immersive (around 150 words). Format it cleanly.`
+                                 },
+                                 { role: 'user', content: "Generate and expand current specifications." }
+                             ],
+                             temperature: 0.75
+                         })
+                     });
+                     
+                     const data = await response.json();
+                     const resultText = data.choices[0].message.content;
+                     
+                     p.specs = resultText;
+                     this.saveState();
+                     this.render();
+                     
+                     this.waterNotice.innerText = "✓ Specifications drafted by AI and committed to memory.";
+                     this.waterNotice.style.display = 'block';
+                     setTimeout(() => { this.waterNotice.style.display = 'none'; }, 3000);
+                 } catch (err) {
+                     console.error("AI Specs draft failed:", err);
+                     alert("AI gateway error: " + err.message);
+                 } finally {
+                     this.updateGatewayStatus();
+                 }
+             }
+ 
+             async performQuantumRetrospectiveWithAI() {
+                 const p = this.getCurrentProject();
+                 const apiKey = localStorage.getItem('openai_api_key');
+                 if (!apiKey) {
+                     alert("Please input and sync an OpenAI API Key to use AI capabilities!");
+                     return;
+                 }
+                 const model = localStorage.getItem('openai_api_model') || 'chatgpt-5.4-nano';
+                 
+                 this.retroOutput.innerText = "ALIGNING QUANTUM INTERFACES...\nSTREAMING DIMENSIONAL AUDIT FEED...";
+                 
+                 try {
+                     const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json',
+                             'Authorization': `Bearer ${apiKey}`
+                         },
+                         body: JSON.stringify({
+                             model: model,
+                             messages: [
+                                 {
+                                     role: 'system',
+                                     content: `You are the Void element (Phoenix/Retrospective analyzer) of CTP-EOS.
+ Generate a comprehensive, highly creative CTP Alignment Retrospective Report for:
+ Project Name: ${p.name}
+ Description: ${p.description}
+ Active Sparks: ${JSON.stringify(p.sparks)}
+ Blueprints: ${p.specs}
+ Tasks: ${JSON.stringify(p.tasks)}
+ 
+ Analyze the elemental balance:
+ - How harmonized is the Fire (Ideation) vs Earth (Execution)?
+ - Suggest one 'interdimensional upgrade' or optimization step for this project.
+ Keep the output concise (around 100-150 words) and format it like a tactical diagnostic log.`
+                                 },
+                                 { role: 'user', content: "Perform full quantum project audit." }
+                             ],
+                             temperature: 0.85
+                         })
+                     });
+                     
+                     const data = await response.json();
+                     const resultText = data.choices[0].message.content;
+                     
+                     this.retroOutput.innerText = resultText;
+                     this.updateVoidCoherence(true);
+                 } catch (err) {
+                     console.error("AI Retrospective failed:", err);
+                     this.retroOutput.innerText = "ALIGNMENT ERROR: " + err.message;
+                 }
+             }
+
+            updateGatewayStatus() {
+                const key = localStorage.getItem('openai_api_key');
+                const model = localStorage.getItem('openai_api_model') || 'chatgpt-5.4-nano';
+                if (key) {
+                    this.gatewayStatus.innerText = `ACTIVE ONLINE (${model})`;
+                    this.gatewayStatus.style.color = 'var(--color-success)';
+                } else {
+                    this.gatewayStatus.innerText = 'COHERENCE STANDBY (OFFLINE)';
+                    this.gatewayStatus.style.color = 'var(--color-text-secondary)';
+                }
+            }
+
+            addSpark() {
+                const text = this.fireInput.value.trim();
+                if (!text) return;
+
+                const p = this.getCurrentProject();
+                p.sparks.unshift({
+                    id: Date.now(),
+                    text: text,
+                    time: "Just now"
+                });
+
+                // Also push to Earth ToDo list automatically!
+                p.tasks.push({
+                    id: Date.now() + 1,
+                    text: `spark: ${text}`,
+                    status: 'todo'
+                });
+
+                this.fireInput.value = '';
+                this.saveState();
+                this.render();
+            }
+
+            async sendChatMessage() {
+                const text = this.airInput.value.trim();
+                if (!text) return;
+
+                const p = this.getCurrentProject();
+                p.chat.push({
+                    sender: "You (Admin)",
+                    archetype: "AIR",
+                    text: text
+                });
+
+                this.airInput.value = '';
+                this.saveState();
+                this.render();
+                
+                const apiKey = localStorage.getItem('openai_api_key');
+                const model = localStorage.getItem('openai_api_model') || 'chatgpt-5.4-nano';
+
+                if (apiKey) {
+                    try {
+                        const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${apiKey}`
+                            },
+                            body: JSON.stringify({
+                                model: model,
+                                messages: [
+                                    {
+                                        role: 'system',
+                                        content: `You are roleplaying as team members in CTP-EOS, a futuristic project management system based on the five elements (Fire, Water, Air, Earth, Void).
+The team members are:
+- Sam Squirrel (AIR archetype: logical, focus on communication, coordinates, sync, dependencies)
+- Jane Owl (WATER archetype: structured, deep, focus on blueprint specs, docs, flow states)
+- Dev Turtle (EARTH archetype: builder, pragmatic, focus on deliverables, code compiling, zinc-alloy physical hardware)
+- Phoenix One (VOID archetype: analytics, synergy, retrospectives, quantum boosts)
+
+Respond as ONE of these characters to the user's message. Format your response EXACTLY as a JSON object:
+{
+  "sender": "Character Name",
+  "archetype": "AIR|WATER|EARTH|VOID",
+  "text": "Your response text"
+}
+Adapt your response to the current project context:
+Project Name: ${p.name}
+Description: ${p.description}
+Current Sparks/Ideas: ${JSON.stringify(p.sparks)}
+Current Blueprints: ${p.specs}
+Keep responses short (1-2 sentences) and highly in-character, using sci-fi and CTP jargon (C-domain, gravitic drift, alignment values).`
+                                    },
+                                    { role: 'user', content: text }
+                                ],
+                                temperature: 0.8
+                            })
+                        });
+
+                        const data = await response.json();
+                        const resultText = data.choices[0].message.content;
+                        try {
+                            const parsed = JSON.parse(resultText.trim());
+                            if (parsed.sender && parsed.text) {
+                                p.chat.push({
+                                    sender: parsed.sender,
+                                    archetype: parsed.archetype || "AIR",
+                                    text: parsed.text
+                                });
+                            } else {
+                                throw new Error("Invalid format");
+                            }
+                        } catch (e) {
+                            // Fallback if not JSON
+                            p.chat.push({
+                                sender: "Resofactor (FIRE)",
+                                archetype: "FIRE",
+                                text: resultText
+                            });
+                        }
+                    } catch (err) {
+                        console.error("OpenAI API call failed, falling back to simulation:", err);
+                        this.addSimulatedReply(p);
+                    }
+                } else {
+                    // Simulate quick robotic responder aligned with the CTP team personalities
+                    setTimeout(() => {
+                        this.addSimulatedReply(p);
+                    }, 1000);
+                }
+
+                this.saveState();
+                this.render();
+            }
+
+            addSimulatedReply(p) {
+                const responses = [
+                    { name: "Sam Squirrel", arch: "AIR", text: "Noted! Routing that energy drift data to active nodes." },
+                    { name: "Jane Owl", arch: "WATER", text: "Aligning documentation matrix to reflect this change." },
+                    { name: "Dev Turtle", arch: "EARTH", text: "Commencing compilation task. Will update done milestones shortly." }
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                p.chat.push({
+                    sender: randomResponse.name,
+                    archetype: randomResponse.arch,
+                    text: randomResponse.text
+                });
+                this.saveState();
+                this.render();
+            }
+
+            moveTask(taskId, targetStatus) {
+                const p = this.getCurrentProject();
+                const task = p.tasks.find(t => t.id === taskId);
+                if (task) {
+                    task.status = targetStatus;
+                    this.saveState();
+                    this.render();
+                }
+            }
+
+            deleteTask(taskId) {
+                const p = this.getCurrentProject();
+                p.tasks = p.tasks.filter(t => t.id !== taskId);
+                this.saveState();
+                this.render();
+            }
+
+            saveState() {
+                localStorage.setItem('ctp_pm_projects', JSON.stringify(this.projects));
+            }
+
+            render() {
+                const p = this.getCurrentProject();
+
+                // 1. Render Fire sparks
+                document.getElementById('badge-fire').innerText = `${p.sparks.length} Sparks`;
+                this.fireList.innerHTML = p.sparks.map(s => `
+                    <div class="fire-card">
+                        <div>${s.text}</div>
+                        <div class="fire-card-meta">
+                            <span>🔥 Creative Impulse</span>
+                            <span>${s.time}</span>
+                        </div>
+                    </div>
+                `).join('') || `<div style="text-align:center; font-size:0.8rem; color:var(--color-text-secondary); margin-top:20px;">No fire sparks logged yet.</div>`;
+
+                // 2. Render Water docs
+                this.waterDocs.value = p.specs || '';
+
+                // 3. Render Air Chat
+                this.airChatBox.innerHTML = p.chat.map(c => `
+                    <div class="chat-message">
+                        <span class="chat-sender ${c.archetype}">${c.sender}:</span>
+                        <span>${c.text}</span>
+                    </div>
+                `).join('');
+                this.airChatBox.scrollTop = this.airChatBox.scrollHeight;
+
+                // 4. Render Earth Kanban
+                const todo = p.tasks.filter(t => t.status === 'todo');
+                const progress = p.tasks.filter(t => t.status === 'progress');
+                const done = p.tasks.filter(t => t.status === 'done');
+
+                document.getElementById('badge-earth').innerText = `${todo.length + progress.length} Active`;
+
+                const getTaskHTML = (t, status) => {
+                    let btns = '';
+                    if (status === 'todo') {
+                        btns = `<button class="task-action-btn" onclick="pmApp.moveTask(${t.id}, 'progress')">BUILD</button>`;
+                    } else if (status === 'progress') {
+                        btns = `<button class="task-action-btn" onclick="pmApp.moveTask(${t.id}, 'done')">RESOLVE</button>`;
+                    }
+                    btns += `<button class="task-action-btn" style="border-color:var(--color-magenta); color:var(--color-magenta);" onclick="pmApp.deleteTask(${t.id})">×</button>`;
+
+                    return `
+                        <div class="task-card">
+                            <span>${t.text}</span>
+                            <div class="task-btn-group">${btns}</div>
+                        </div>
+                    `;
+                };
+
+                this.todoList.innerHTML = todo.map(t => getTaskHTML(t, 'todo')).join('') || `<div style="font-size:0.75rem; text-align:center; opacity:0.5; padding:5px;">Static Space</div>`;
+                this.progressList.innerHTML = progress.map(t => getTaskHTML(t, 'progress')).join('') || `<div style="font-size:0.75rem; text-align:center; opacity:0.5; padding:5px;">Static Space</div>`;
+                this.doneList.innerHTML = done.map(t => getTaskHTML(t, 'done')).join('') || `<div style="font-size:0.75rem; text-align:center; opacity:0.5; padding:5px;">Static Space</div>`;
+
+                // 5. Update Void Coherence & Radar
+                this.updateVoidCoherence();
+            }
+
+            updateVoidCoherence(isManualBoost = false) {
+                const p = this.getCurrentProject();
+
+                // Compute relative balances based on inputs
+                // Fire score: number of sparks
+                const fireScore = Math.min(100, p.sparks.length * 20 + 20);
+                
+                // Water score: length of documentation content
+                const waterScore = Math.min(100, (p.specs || '').trim().length * 0.5 + 30);
+                
+                // Air score: chat activity
+                const airScore = Math.min(100, p.chat.length * 15 + 15);
+                
+                // Earth score: tasks state ratio
+                const doneCount = p.tasks.filter(t => t.status === 'done').length;
+                const totalTasks = p.tasks.length || 1;
+                const earthScore = Math.min(100, (doneCount / totalTasks) * 60 + 40);
+
+                // Void score: overall integration index
+                const voidScore = isManualBoost ? 99.9 : Math.min(99.8, (fireScore + waterScore + airScore + earthScore) / 4);
+
+                this.coherenceText.innerText = `${voidScore.toFixed(1)}%`;
+
+                // Pentagon radar mapping points
+                const getPt = (score, index) => {
+                    const norm = score / 100;
+                    if (index === 0) return `50,${(50 - 40 * norm).toFixed(1)}`;
+                    if (index === 1) return `${(50 + 38 * norm).toFixed(1)},${(50 - 12 * norm).toFixed(1)}`;
+                    if (index === 2) return `${(50 + 23 * norm).toFixed(1)},${(50 + 33 * norm).toFixed(1)}`;
+                    if (index === 3) return `${(50 - 23 * norm).toFixed(1)},${(50 + 33 * norm).toFixed(1)}`;
+                    if (index === 4) return `${(50 - 38 * norm).toFixed(1)},${(50 - 12 * norm).toFixed(1)}`;
+                };
+
+                const pts = [
+                    getPt(fireScore, 0),
+                    getPt(waterScore, 1),
+                    getPt(airScore, 2),
+                    getPt(earthScore, 3),
+                    getPt(voidScore, 4)
+                ].join(' ');
+
+                this.radarPoly.setAttribute('points', pts);
+            }
+        }
+
+        // Expose globally to trigger button handlers
+        window.pmApp = new CTPProjectManager();
+    </script>
+</body>
+</html>
